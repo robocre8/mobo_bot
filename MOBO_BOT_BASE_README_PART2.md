@@ -23,15 +23,13 @@ this shows the transformation between the differnt robot parts. it uses the **ro
 ##### On The Raspberry Pi
 - open a new terminal and start the mobobot robot base bringup
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_description rsp.launch.py \
-use_joint_state_pub:=true
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_description rsp.launch.py use_joint_state_pub:=true
 ```
 
 ##### On The Dev PC
 - on your dev-PC, open a new terminal and launch the **tf_view** to view the transform
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup tf_view.launch.py \
-use_hardware:=true
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup tf_view.launch.py use_hardware:=true
 ```
 
 #
@@ -41,17 +39,13 @@ use_hardware:=true
 ##### On The Raspberry Pi
 - start the mobobot robot base package for partial launch (no lidar or camera)
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup robot.launch.py \
-use_lidar:=False \
-use_camera:=False
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup robot.launch.py use_lidar:=False use_camera:=False
 
 ```
   OR
 - start the mobobot robot bringup for full robot launch with lidar
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup robot.launch.py \
-use_lidar:=True \
-# use_camera:=True
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup robot.launch.py use_lidar:=True #use_camera:=True
 ```
 
 ##### On The Dev PC
@@ -84,9 +78,7 @@ frame_id:=odom
 ##### On The Raspberry Pi
 - open a new terminal and start the mobobot robot mapping bringup
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup robot_mapping.launch.py \ 
-use_lidar:=True \
-# use_camera:=True
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup robot_mapping.launch.py use_lidar:=True #use_camera:=True
 ```
 
 ##### On The Dev PC
@@ -133,11 +125,7 @@ The robot is able to autonomously navigate using the map of the environment crea
 ##### On The Raspberry Pi
 - start the mobobot robot navigation bringup (with AMCL Localization)
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup robot_navigation.launch.py \
-map_name:=<name_of_saved_map> \
-use_costmap:=False \
-use_lidar:=True \
-# use_camera:=True
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup robot_navigation.launch.py map_name:=<name_of_saved_map> use_costmap:=False use_lidar:=True #use_camera:=True
 ```
 
 ##### On The Dev PC
