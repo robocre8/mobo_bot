@@ -114,7 +114,7 @@ def generate_launch_description():
     )
 
     lidar_angle_filter_node = Node(
-        package='mobo_bot_base',
+        package='mobo_bot_hardware',
         executable='lidar_angle_filter',
         name='lidar_angle_filter',
         output='screen',

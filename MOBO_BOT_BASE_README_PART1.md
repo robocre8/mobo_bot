@@ -113,6 +113,12 @@ source ~/mobo_bot_ws/install/setup.bash
 #
 
 ### Start/Run the udev rule scripts for the hardware communication
+
+- delete any existing mobobot udev (if any)
+```shell
+sudo rm -rf /etc/udev/rules.d/75-mobobot-hardware-2wd.rules
+```
+
 - *FOR TWO WHEEL DRIVE* edit the `75-mobobot-hardware-2wd.rules` file in the `udev_sample_script` folder:
   > [!NOTE]
   > what you are mostly concerned about is the `ATTRS{serial}=="34:B7:DA:F7:B2:6C"`.
@@ -122,9 +128,9 @@ source ~/mobo_bot_ws/install/setup.bash
 udevadm info --attribute-walk /dev/ttyACM0 | grep ATTRS{serial}
 ```
 
-- delete any existing mobobot udev (if any)
+- open and edit the rules file
 ```shell
-sudo rm -rf /etc/udev/rules.d/75-mobobot-hardware-2wd.rules
+sudo nano ~/mobo_bot_ws/src/mobo_bot/udev_sample_script/75-mobobot-hardware-2wd.rules
 ```
 
 - copy the edited hardware udev rule file into the udev rule folder with the following command:
