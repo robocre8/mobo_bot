@@ -58,12 +58,7 @@ source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_rviz robot.launc
 - In a different terminal, run the arrow_key_telop to drive the robot around using the arrow keys on your keyboard
 
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch arrow_key_teleop_drive arrow_key_teleop_drive.launch.py \
-speed:=0.2 \
-turn:=0.8 \
-topic:=cmd_vel_teleop \
-stamped:=True \
-frame_id:=odom
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch arrow_key_teleop_drive arrow_key_teleop_drive.launch.py speed:=0.2 turn:=0.8  topic:=cmd_vel_teleop stamped:=True frame_id:=odom
 ```
 
   >NOTE: you would need to click into the rviz or simulation for the 
@@ -88,12 +83,7 @@ source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_rviz mapping_and
 ```
 - In a different terminal, run the arrow_key_teleop to drive the robot around using the arrow keys on your keyboard
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch arrow_key_teleop_drive arrow_key_teleop_drive.launch.py \
-speed:=0.2 \
-turn:=0.8 \
-topic:=cmd_vel_teleop \
-stamped:=True \
-frame_id:=odom
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch arrow_key_teleop_drive arrow_key_teleop_drive.launch.py speed:=0.2 turn:=0.8  topic:=cmd_vel_teleop stamped:=True frame_id:=odom
 ```
 
 ##### On The Raspberry Pi (Save EasyNav SimpleMap or CostMap)

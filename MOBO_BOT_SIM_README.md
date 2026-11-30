@@ -90,8 +90,7 @@ echo "export MOBOBOT_BASE_TYPE=2WD" >> ~/.bashrc
 this shows the transformation between the differnt robot parts. it uses the **robot_state_publisher** the transforms, **RVIZ** to view the actual robot, and the **rqt_tf_tree** to view the transform graph.
 - on your dev-PC, open a new terminal and launch the **tf_view** to view the transform
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup tf_view.launch.py \
-use_hardware:=false
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup tf_view.launch.py use_hardware:=false
 ```
 
 #
@@ -99,20 +98,12 @@ use_hardware:=false
 ### Run the MoboBot simulation
 - On your dev-PC, open a new terminal and start the mobo_bot simulation 
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim.launch.py \
-world_name:=room_with_walls \
-headless:=False \
-use_rviz:=True
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim.launch.py world_name:=room_with_walls headless:=False use_rviz:=True
 ```
 - In a different terminal, run the arrow_key_telop to drive the robot around using the arrow keys on your keyboard
 
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch arrow_key_teleop_drive arrow_key_teleop_drive.launch.py \
-speed:=0.25 \
-turn:=0.8 \
-topic:=cmd_vel_teleop \
-stamped:=True \
-frame_id:=odom
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch arrow_key_teleop_drive arrow_key_teleop_drive.launch.py speed:=0.25 turn:=0.8  topic:=cmd_vel_teleop stamped:=True frame_id:=odom
 ```
 
   >NOTE: you would need to click into the rviz or simulation for the 
@@ -126,8 +117,7 @@ frame_id:=odom
 Mapping is done with the SLAM Algorithm from the slam_toolbox package. The robot is drivin aroung via telop to create the map
 - to just build map of the world with slam run:
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim_mapping.launch.py \
-world_name:=room_with_walls
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim_mapping.launch.py world_name:=room_with_walls
 ```
   > other worlds -> turtlebot_arena, bookstore, house, room_with_walls_star, empty_room
 
@@ -158,10 +148,7 @@ The robot is able to autonomously navigate using the map of the environment crea
 
 - Launch the MoboBot Naviagtion (with AMCL):
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim_navigation.launch.py \
-world_name:=room_with_walls \
-headless:=True \
-use_costmap:=False
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim_navigation.launch.py world_name:=room_with_walls headless:=True use_costmap:=False
 ```
 
   >**NOTE**: you can change the world_name to the world you are woking with and have created a map for.
