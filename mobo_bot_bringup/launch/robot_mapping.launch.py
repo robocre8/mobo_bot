@@ -18,33 +18,40 @@ def generate_launch_description():
 
   # Launch configuration variables specific to simulation
   use_sim_time = LaunchConfiguration('use_sim_time')
-  slam_params_name = LaunchConfiguration('slam_params_name')
+  slam_toolbox_params_name = LaunchConfiguration('slam_toolbox_params_name')
   nav_params_name = LaunchConfiguration('nav_params_name')
   use_nav = LaunchConfiguration('use_nav')
-  use_ekf = LaunchConfiguration('use_ekf')
-
-  declare_use_ekf_cmd = DeclareLaunchArgument(
-      name='use_ekf',
-      default_value='False',
-      description='fuse odometry and imu data if true'
-  )
+  use_lidar = LaunchConfiguration('use_lidar')
+  use_camera = LaunchConfiguration('use_camera')
 
   declare_use_sim_time_cmd = DeclareLaunchArgument(
-    name='use_sim_time',
-    default_value='False',
-    description='whether to use simulation clock or not'
+      name='use_sim_time',
+      default_value='False',
+      description='whether to use simulation time or not'
+  )
+  
+  declare_use_lidar_cmd = DeclareLaunchArgument(
+      name='use_lidar',
+      default_value='True',
+      description='whether to use lidar or not'
   )
 
-  declare_slam_params_name_cmd = DeclareLaunchArgument(
-    name='slam_params_name',
+  declare_use_camera_cmd = DeclareLaunchArgument(
+      name='use_camera',
+      default_value='False',
+      description='use/launch camera if true'
+  )
+
+  declare_slam_toolbox_params_name_cmd = DeclareLaunchArgument(
+    name='slam_toolbox_params_name',
     default_value='slam_toolbox_mapping_params',
     description='name of the slam toolbox parameter file (without extension)'
   )
   
-  slam_params_file = PathJoinSubstitution([
+  slam_toolbox_params_file = PathJoinSubstitution([
           navigation_pkg_path,
           "config",
-          PythonExpression(expression=["'", slam_params_name, "'", " + '.yaml'"])
+          PythonExpression(expression=["'", slam_toolbox_params_name, "'", " + '.yaml'"])
       ]
   )
 
@@ -74,10 +81,9 @@ def generate_launch_description():
                 [os.path.join(hardware_pkg_path,'launch','robot.launch.py')]
             ),
             launch_arguments={
-              'use_sim_time': 'False',
-              'use_ekf': use_ekf,
-              'use_lidar': 'True',
-              'use_camera': 'False',
+              'use_sim_time': use_sim_time,
+              'use_lidar': use_lidar,
+              'use_camera': use_camera,
             }.items(),
   )
 
@@ -87,7 +93,7 @@ def generate_launch_description():
             ), 
             launch_arguments={
               'use_sim_time': use_sim_time,
-              'slam_params': slam_params_file,
+              'slam_toolbox_params': slam_toolbox_params_file,
               'nav_params': nav_params_file,
               'use_nav': use_nav
             }.items()
@@ -99,11 +105,12 @@ def generate_launch_description():
   ld = LaunchDescription()
  
   # add the necessary declared launch arguments to the launch description
-  ld.add_action(declare_use_ekf_cmd)
   ld.add_action(declare_use_sim_time_cmd)
-  ld.add_action(declare_slam_params_name_cmd)
+  ld.add_action(declare_slam_toolbox_params_name_cmd)
   ld.add_action(declare_nav_params_name_cmd)
   ld.add_action(declare_use_nav_cmd)
+  ld.add_action(declare_use_lidar_cmd)
+  ld.add_action(declare_use_camera_cmd)
  
   # Add the nodes to the launch description
   ld.add_action(robot_launch)

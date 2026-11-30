@@ -20,7 +20,7 @@ def generate_launch_description():
   # Launch configuration variables specific to simulation
   use_sim_time = LaunchConfiguration('use_sim_time')
   world_name = LaunchConfiguration('world_name')
-  slam_params_name = LaunchConfiguration('slam_params_name')
+  slam_toolbox_params_name = LaunchConfiguration('slam_toolbox_params_name')
   nav_params_name = LaunchConfiguration('nav_params_name')
   use_nav = LaunchConfiguration('use_nav')
   headless = LaunchConfiguration('headless')
@@ -44,16 +44,16 @@ def generate_launch_description():
       ]
   )
 
-  declare_slam_params_name_cmd = DeclareLaunchArgument(
-    name='slam_params_name',
+  declare_slam_toolbox_params_name_cmd = DeclareLaunchArgument(
+    name='slam_toolbox_params_name',
     default_value='slam_toolbox_mapping_params',
     description='name of the slam toolbox parameter file (without extension)'
   )
   
-  slam_params_file = PathJoinSubstitution([
+  slam_toolbox_params_file = PathJoinSubstitution([
           navigation_pkg_path,
           "config",
-          PythonExpression(expression=["'", slam_params_name, "'", " + '.yaml'"])
+          PythonExpression(expression=["'", slam_toolbox_params_name, "'", " + '.yaml'"])
       ]
   )
 
@@ -107,7 +107,7 @@ def generate_launch_description():
             ), 
             launch_arguments={
               'use_sim_time': use_sim_time,
-              'slam_params': slam_params_file,
+              'slam_toolbox_params': slam_toolbox_params_file,
               'nav_params': nav_params_file,
               'use_nav': use_nav
             }.items()
@@ -121,7 +121,7 @@ def generate_launch_description():
   # add the necessary declared launch arguments to the launch description
   ld.add_action(declare_use_sim_time_cmd)
   ld.add_action(declare_world_name_cmd)
-  ld.add_action(declare_slam_params_name_cmd)
+  ld.add_action(declare_slam_toolbox_params_name_cmd)
   ld.add_action(declare_nav_params_name_cmd)
   ld.add_action(declare_use_nav_cmd)
   ld.add_action(declare_headless_cmd)

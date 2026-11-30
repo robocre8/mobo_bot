@@ -12,14 +12,21 @@ from launch.substitutions import LaunchConfiguration
 def generate_launch_description():
   # Set the path to this package.
   hardware_pkg_path = get_package_share_directory('mobo_bot_hardware')
- 
-  use_ekf = LaunchConfiguration('use_ekf')
+
+  use_sim_time = LaunchConfiguration('use_sim_time')
+  use_lidar = LaunchConfiguration('use_lidar')
   use_camera = LaunchConfiguration('use_camera')
 
-  declare_use_ekf_cmd = DeclareLaunchArgument(
-      name='use_ekf',
+  declare_use_sim_time_cmd = DeclareLaunchArgument(
+      name='use_sim_time',
       default_value='False',
-      description='fuse odometry and imu data if true'
+      description='whether to use simulation time or not'
+  )
+  
+  declare_use_lidar_cmd = DeclareLaunchArgument(
+      name='use_lidar',
+      default_value='False',
+      description='whether to use lidar or not'
   )
 
   declare_use_camera_cmd = DeclareLaunchArgument(
@@ -35,9 +42,8 @@ def generate_launch_description():
                 [os.path.join(hardware_pkg_path,'launch','robot.launch.py')]
             ),
             launch_arguments={
-              'use_sim_time': 'False',
-              'use_lidar': 'True',
-              'use_ekf': use_ekf,
+              'use_sim_time': use_sim_time,
+              'use_lidar': use_lidar,
               'use_camera': use_camera,
             }.items(),
   )
@@ -48,7 +54,8 @@ def generate_launch_description():
   ld = LaunchDescription()
 
   # add the necessary declared launch arguments to the launch description
-  ld.add_action(declare_use_ekf_cmd)
+  ld.add_action(declare_use_sim_time_cmd)
+  ld.add_action(declare_use_lidar_cmd)
   ld.add_action(declare_use_camera_cmd)
  
   # Add the nodes to the launch description

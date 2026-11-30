@@ -94,8 +94,7 @@ echo "export MOBOBOT_BASE_TYPE=MEC" >> ~/.bashrc
 this shows the transformation between the differnt robot parts. it uses the **robot_state_publisher** the transforms, **RVIZ** to view the actual robot, and the **rqt_tf_tree** to view the transform graph.
 - on your dev-PC, open a new terminal and launch the **tf_view** to view the transform
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup tf_view.launch.py \
-use_hardware:=false
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup tf_view.launch.py use_hardware:=False
 ```
 
 #
@@ -103,20 +102,12 @@ use_hardware:=false
 ### Run the MoboBot simulation
 - On your dev-PC, open a new terminal and start the mobo_bot simulation 
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim.launch.py \
-world_name:=room_with_walls \
-headless:=False \
-use_rviz:=True
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim.launch.py world_name:=room_with_walls headless:=True use_rviz:=True
 ```
 - In a different terminal, run the arrow_key_telop to drive the robot around using the arrow keys on your keyboard
 
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch arrow_key_teleop_drive arrow_key_teleop_drive.launch.py \
-speed:=0.25 \
-turn:=0.8 \
-topic:=cmd_vel_teleop \
-stamped:=True \
-frame_id:=odom
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch arrow_key_teleop_drive arrow_key_teleop_drive.launch.py speed:=0.25 turn:=0.8 topic:=cmd_vel_teleop stamped:=True frame_id:=odom
 ```
 
   >NOTE: you would need to click into the rviz or simulation for the 
@@ -130,9 +121,7 @@ frame_id:=odom
 Mapping is done with the SLAM Algorithm from the slam_toolbox package. The robot is drivin aroung via telop to create the map
 - to just build map of the world with slam run:
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim_mapping.launch.py \
-world_name:=room_with_walls \
-headless:=False
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim_mapping.launch.py world_name:=room_with_walls headless:=True use_nav:=False
 ```
   > other worlds -> turtlebot_arena , room_with_walls_star, empty_room, bookstore, house, hospital
 
@@ -145,12 +134,9 @@ headless:=False
 ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap "{name: {data: '/home/$USER/mobo_bot_ws/src/mobo_bot/mobo_bot_navigation/maps/sim/<world_name>'}}"
 ```
 
-- run the command below to save the `serialized posegraph` map to be used later with SLAM for localization 
-</br>(map file would be saved in the `maps/sim` folder inside the `mobo_bot_navigation` pakage folder)
- 
-  >**pls ensure the map_name is exactly the same as the name of the world being used as stated above**
+- Build your mobo_bot_ws again to add created maps
 ```shell
-ros2 service call /slam_toolbox/serialize_map slam_toolbox/srv/SerializePoseGraph "{filename: '/home/$USER/mobo_bot_ws/src/mobo_bot/mobo_bot_navigation/maps/sim/<world_name>'}"
+cd ~/mobo_bot_ws && colcon build --symlink-install
 ```
 
 #
@@ -159,11 +145,7 @@ ros2 service call /slam_toolbox/serialize_map slam_toolbox/srv/SerializePoseGrap
 The robot is able to map its evironment while running navigation. this is because the SLAM algorithm is able to localize the robot while creating the map of the environment. With this information of the robot location in the map being created, the robot is able to autonomously navigate to known poses on the map. 
 - start the MoboBot launch to run the mapping alongside navigation:
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim_mapping.launch.py \
-world:=room_with_walls \
-headless:=False \
-use_nav:=True \
-# nav_params_name:=nav2_params_mecanum
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim_mapping.launch.py world:=room_with_walls headless:=True use_nav:=True #nav_params_name:=nav2_params_mecanum
 ```
   >**NOTE**: if you do not see any map generated initially, run the telep node to drive the robot to initially start the map generation 
   >then stop the teleop node as soon as you see the map being created and continue with 2D navigation
@@ -180,20 +162,7 @@ The robot is able to autonomously navigate using the map of the environment crea
 
 - Launch the MoboBot Naviagtion (with AMCL):
 ```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim_navigation.launch.py \
-world_name:=room_with_walls \
-headless:=False \
-# nav_params_name:=nav2_params_mecanum
-```
-
-- Launch the MoboBot Naviagtion (with SLAM):
-```shell
-source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim_navigation.launch.py \
-world_name:=room_with_walls \
-headless:=False \
-use_slam:=True \
-serialized_map_name:=room_with_walls \
-# nav_params_name:=nav2_params_mecanum
+source ~/mobo_bot_ws/install/setup.bash && ros2 launch mobo_bot_bringup sim_navigation.launch.py world_name:=room_with_walls headless:=True #nav_params_name:=nav2_params_mecanum
 ```
 
   >**NOTE**: you can change the world_name to the world you are woking with and have created a map for.

@@ -17,8 +17,8 @@ def generate_launch_description():
   # nav2_bringup_pkg_path = get_package_share_directory('nav2_bringup')
 
   # Set the path to the nav params file
-  slam_params_file_name = 'slam_toolbox_mapping_params.yaml'
-  slam_params_file = os.path.join(navigation_pkg_path, 'config', slam_params_file_name)
+  slam_toolbox_params_file_name = 'slam_toolbox_mapping_params.yaml'
+  slam_toolbox_params_file = os.path.join(navigation_pkg_path, 'config', slam_toolbox_params_file_name)
 
   # Set the path to the nav params file
   nav_params_file_name = 'nav2_params.yaml'
@@ -28,7 +28,7 @@ def generate_launch_description():
 
   # Launch configuration variables specific to simulation
   use_sim_time = LaunchConfiguration('use_sim_time')
-  slam_params = LaunchConfiguration('slam_params')
+  slam_toolbox_params = LaunchConfiguration('slam_toolbox_params')
   nav_params = LaunchConfiguration('nav_params')
   use_nav = LaunchConfiguration('use_nav')
 
@@ -38,9 +38,9 @@ def generate_launch_description():
       description='Flag to enable use_sim_time'
     )
   
-  declare_slam_params_cmd = DeclareLaunchArgument(
-      name='slam_params',
-      default_value=slam_params_file,
+  declare_slam_toolbox_params_cmd = DeclareLaunchArgument(
+      name='slam_toolbox_params',
+      default_value=slam_toolbox_params_file,
       description='file path to the parameter file'
     )
   
@@ -65,7 +65,7 @@ def generate_launch_description():
         PythonLaunchDescriptionSource(slam_toolbox_launch_path),
         launch_arguments={
                 'use_sim_time': use_sim_time,
-                'slam_params_file': slam_params,
+                'slam_params_file': slam_toolbox_params,
         }.items()
     )
   
@@ -88,7 +88,7 @@ def generate_launch_description():
  
   # add the necessary declared launch arguments to the launch description
   ld.add_action(declare_use_sim_time_cmd)
-  ld.add_action(declare_slam_params_cmd)
+  ld.add_action(declare_slam_toolbox_params_cmd)
   ld.add_action(declare_use_nav_cmd)
   ld.add_action(declare_nav_params_cmd)
  
