@@ -26,17 +26,6 @@ export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 ```shell
 echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
 ```
-
-- Clone the **easynav_lazy_theta_planner** package on your MoboBot ROS Workspace. this is package that would be used for the MoboBot Path Planning. A lightweight Lazy Theta-P planner for ROS 2 EasyNav by [samuko-things](https://github.com/samuko-things).
-```shell
-cd ~/mobo_bot_ws/src && git clone -b jazzy https://github.com/samuko-things/easynav_lazy_theta_planner.git
-```
-Learn more about the [**easynav_lazy_theta_planner**](https://github.com/samuko-things/easynav_lazy_theta_planner)
-
-- Clone the **twist_stamper** package by Josh newans (Ardiculated Robotics) in your MoboBot ROS Workspace. for converting unstamped velocity commands to stamped
-```shell
-cd ~/mobo_bot_ws/src && git clone https://github.com/samuko-things/twist_stamper.git
-```
   
 #
 
@@ -61,6 +50,17 @@ cd ~/mobo_bot_ws/src/mobo_bot/mobo_bot_sim && touch COLCON_IGNORE
 ```shell
 cd ~/mobo_bot_ws/src/mobo_bot/mobo_bot_rviz && touch COLCON_IGNORE
 ```
+
+- Clone the **easynav_lazy_theta_planner** package on your MoboBot ROS Workspace. this is package that would be used for the MoboBot Path Planning. A lightweight Lazy Theta-P planner for ROS 2 EasyNav by [samuko-things](https://github.com/samuko-things).
+```shell
+cd ~/mobo_bot_ws/src && git clone -b jazzy https://github.com/samuko-things/easynav_lazy_theta_planner.git
+```
+Learn more about the [**easynav_lazy_theta_planner**](https://github.com/samuko-things/easynav_lazy_theta_planner)
+
+- Clone the **twist_stamper** package by Josh newans (Ardiculated Robotics) in your MoboBot ROS Workspace. for converting unstamped velocity commands to stamped
+```shell
+cd ~/mobo_bot_ws/src && git clone https://github.com/samuko-things/twist_stamper.git
+```
   
 #
 
@@ -68,19 +68,19 @@ cd ~/mobo_bot_ws/src/mobo_bot/mobo_bot_rviz && touch COLCON_IGNORE
 
 
 #### EPMC Motor Driver
-- go to the `src/hardware` folder of your mobo_bot_ws and download and setup the [epmc_hardware_interface](https://github.com/robocre8/epmc_hardware_interface) ros2 plugin pkg
+- go to the `src` folder of your mobo_bot_ws and download and setup the [epmc_hardware_interface](https://github.com/robocre8/epmc_hardware_interface) ros2 plugin pkg
 ```shell
 cd ~/mobo_bot_ws/src && git clone https://github.com/robocre8/epmc_hardware_interface.git
 ```
 
 #### RPLIDAR C1
-- go to the `src/hardware` folder of your mobo_bot_ws and download [sllidar ros2](https://github.com/Slamtec/sllidar_ros2) for RPLIDAR C1
+- go to the `src` folder of your mobo_bot_ws and download [sllidar ros2](https://github.com/Slamtec/sllidar_ros2) for RPLIDAR C1
 ```shell
 cd ~/mobo_bot_ws/src && git clone https://github.com/Slamtec/sllidar_ros2.git
 ```
 
 #### CAMERA (with OpenCV)
-- install opencv on the Raspberry Pi 4b machine and download the [opencv_ros_camera](https://github.com/robocre8/opencv_ros_camera) package for working with the USB camera
+- install opencv on the Raspberry Pi machine and download the [opencv_ros_camera](https://github.com/robocre8/opencv_ros_camera) package for working with the USB camera
 ```shell
 sudo apt install libopencv-dev python3-opencv
 ```

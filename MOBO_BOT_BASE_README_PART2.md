@@ -104,6 +104,11 @@ mv /tmp/default.map /home/$USER/mobo_bot_ws/src/mobo_bot/mobo_bot_navigation/map
 ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap "{name: {data: '/home/$USER/mobo_bot_ws/src/mobo_bot/mobo_bot_navigation/maps/hardware/<map_name>'}}"
 ```
 
+- Build your mobo_bot_ws again so created maps can be added
+```shell
+cd ~/mobo_bot_ws && colcon build --symlink-install
+```
+
 #
 
 
