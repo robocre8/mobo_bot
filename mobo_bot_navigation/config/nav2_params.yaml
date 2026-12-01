@@ -204,12 +204,12 @@ controller_server:
       stateful: True
     FollowPath:
       plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
-      desired_linear_vel: 0.3
-      lookahead_dist: 0.2
-      min_lookahead_dist: 0.1
-      max_lookahead_dist: 0.3
+      desired_linear_vel: 0.2
+      lookahead_dist: 0.4
+      min_lookahead_dist: 0.2
+      max_lookahead_dist: 0.6
       lookahead_time: 1.5
-      rotate_to_heading_angular_vel: 0.9
+      rotate_to_heading_angular_vel: 0.8
       transform_tolerance: 1.0
       use_velocity_scaled_lookahead_dist: false
       min_approach_linear_velocity: 0.1
@@ -297,8 +297,8 @@ velocity_smoother:
     smoothing_frequency: 10.0
     scale_velocities: False
     feedback: "OPEN_LOOP"
-    max_velocity: [0.15, 0.0, 0.7]
-    min_velocity: [-0.15, 0.0, -0.7]
+    max_velocity: [0.2, 0.0, 0.8]
+    min_velocity: [-0.2, 0.0, -0.8]
     max_accel: [2.0, 0.0, 3.5]
     max_decel: [-2.0, 0.0, -3.5]
     odom_topic: "odom"
