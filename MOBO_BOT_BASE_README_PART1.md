@@ -121,14 +121,14 @@ sudo rm -rf /etc/udev/rules.d/75-mobobot-hardware-2wd.rules
 
 - *FOR TWO WHEEL DRIVE* edit the `75-mobobot-hardware-2wd.rules` file in the `udev_sample_script` folder:
   > [!NOTE]
-  > what you are mostly concerned about is the `ATTRS{serial}=="34:B7:DA:F7:B2:6C"`.
-  > all you need to do is to check and change the epmc serial attribute
+  > all information should already be correct. but
+  > you can confirm the idVendor (ID_USB_VENDOR) and idProduct (ID_USB_MODEL_ID)
   > run this command:
 ```shell
-udevadm info --attribute-walk /dev/ttyACM0 | grep ATTRS{serial}
+udevadm info  /dev/ttyUSB0
 ```
 
-- open and edit the rules file
+- open and edit the rules file (if need be)
 ```shell
 sudo nano ~/mobo_bot_ws/src/mobo_bot/udev_sample_script/75-mobobot-hardware-2wd.rules
 ```
